@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priyanka Siveram — Business Analyst & Power Platform Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf7f2;
+    --blush: #f0e4d7;
+    --rose: #c9897a;
+    --rose-deep: #a8614f;
+    --sage: #8a9e8c;
+    --sage-light: #d4e0d5;
+    --charcoal: #2c2825;
+    --warm-mid: #7a6e65;
+    --warm-light: #b5a99e;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 5%;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,137,122,0.15);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(44,40,37,0.08); }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    letter-spacing: .02em;
+  }
+  .nav-logo span { color: var(--rose); }
+
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-size: .82rem;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    text-decoration: none;
+    transition: color .25s;
+  }
+  .nav-links a:hover { color: var(--rose-deep); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 5% 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .blob-1 { width: 500px; height: 500px; background: #f0d9d0; top: -100px; right: -100px; }
+  .blob-2 { width: 350px; height: 350px; background: var(--sage-light); bottom: 0; left: -80px; }
+
+  .hero-text { position: relative; z-index: 2; }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: .72rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--rose);
+    background: rgba(201,137,122,.12);
+    padding: .4rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 1.6rem;
+    animation: fadeUp .8s ease both;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+    animation: fadeUp .8s .1s ease both;
+  }
+  .hero-name em { font-style: italic; color: var(--rose); }
+
+  .hero-title {
+    font-size: 1rem;
+    color: var(--warm-mid);
+    margin-bottom: 1.6rem;
+    font-weight: 400;
+    letter-spacing: .04em;
+    animation: fadeUp .8s .2s ease both;
+  }
+
+  .hero-desc {
+    font-size: .95rem;
+    line-height: 1.75;
+    color: var(--warm-mid);
+    max-width: 440px;
+    margin-bottom: 2.4rem;
+    animation: fadeUp .8s .3s ease both;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp .8s .4s ease both;
+  }
+
+  .btn-primary {
+    background: var(--rose);
+    color: white;
+    padding: .85rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+    transition: background .25s, transform .2s, box-shadow .25s;
+    box-shadow: 0 4px 20px rgba(201,137,122,.35);
+  }
+  .btn-primary:hover { background: var(--rose-deep); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,137,122,.45); }
+
+  .btn-outline {
+    border: 1.5px solid var(--rose);
+    color: var(--rose);
+    padding: .85rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+    transition: all .25s;
+  }
+  .btn-outline:hover { background: var(--rose); color: white; transform: translateY(-2px); }
+
+  /* hero image panel */
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeUp .9s .2s ease both;
+  }
+
+  .hero-card {
+    background: white;
+    border-radius: 28px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(44,40,37,0.1);
+    max-width: 340px;
+    width: 100%;
+  }
+
+  .hero-card-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blush), var(--sage-light));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--rose-deep);
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+  }
+
+  .hero-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    margin-bottom: .3rem;
+    color: var(--charcoal);
+  }
+  .hero-card p { font-size: .8rem; color: var(--warm-light); margin-bottom: 1.4rem; }
+
+  .stat-row { display: flex; gap: 1rem; }
+  .stat {
+    flex: 1;
+    background: var(--cream);
+    border-radius: 14px;
+    padding: .9rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--rose);
+    display: block;
+  }
+  .stat-label { font-size: .68rem; color: var(--warm-mid); letter-spacing: .06em; text-transform: uppercase; }
+
+  .hero-pills {
+    display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem;
+  }
+  .pill {
+    font-size: .7rem;
+    padding: .3rem .8rem;
+    border-radius: 20px;
+    background: var(--sage-light);
+    color: var(--sage);
+    font-weight: 500;
+    letter-spacing: .04em;
+  }
+  .pill.rose { background: rgba(201,137,122,.12); color: var(--rose-deep); }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 6rem 5%; }
+
+  .section-label {
+    font-size: .72rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: .6rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--rose); }
+
+  .section-subtitle {
+    font-size: .95rem;
+    color: var(--warm-mid);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: white; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: .95rem;
+    line-height: 1.8;
+    color: var(--warm-mid);
+    margin-bottom: 1.2rem;
+  }
+
+  .about-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .highlight-item {
+    padding: 1.2rem;
+    border-radius: 16px;
+    background: var(--cream);
+    border-left: 3px solid var(--rose);
+  }
+  .highlight-item h4 {
+    font-size: .85rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: .3rem;
+  }
+  .highlight-item p { font-size: .78rem; color: var(--warm-light); margin: 0; }
+
+  .about-credentials { }
+  .credential {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--blush);
+  }
+  .credential:last-child { border-bottom: none; }
+  .cred-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--blush), white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .cred-info h4 { font-size: .9rem; font-weight: 500; color: var(--charcoal); margin-bottom: .2rem; }
+  .cred-info p { font-size: .78rem; color: var(--warm-light); }
+  .cred-info span { font-size: .72rem; color: var(--rose); font-weight: 500; letter-spacing: .04em; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--cream); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.8rem;
+    box-shadow: 0 2px 16px rgba(44,40,37,.05);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .skill-card:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(44,40,37,.1); }
+
+  .skill-card-icon {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .skill-card h3 {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: .8rem;
+    letter-spacing: .02em;
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .skill-tag {
+    font-size: .7rem;
+    padding: .25rem .65rem;
+    border-radius: 20px;
+    background: var(--cream);
+    color: var(--warm-mid);
+    border: 1px solid var(--blush);
+  }
+  .skill-tag.accent { background: rgba(201,137,122,.1); color: var(--rose-deep); border-color: rgba(201,137,122,.2); }
+  .skill-tag.sage { background: var(--sage-light); color: var(--sage); border-color: transparent; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: white; }
+
+  .timeline {
+    position: relative;
+    padding-left: 2.5rem;
+    max-width: 800px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--rose), var(--sage-light));
+    border-radius: 2px;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2.8rem;
+    animation: fadeUp .6s ease both;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2.93rem; top: 6px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--rose);
+    border: 3px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--rose);
+  }
+  .timeline-dot.sage-dot { background: var(--sage); box-shadow: 0 0 0 2px var(--sage); }
+
+  .timeline-meta {
+    display: flex; align-items: center; gap: .8rem;
+    margin-bottom: .5rem;
+  }
+  .timeline-date {
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--rose);
+    background: rgba(201,137,122,.1);
+    padding: .25rem .7rem;
+    border-radius: 20px;
+  }
+  .timeline-company { font-size: .78rem; color: var(--warm-light); }
+
+  .timeline-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: .7rem;
+  }
+
+  .timeline-item ul {
+    list-style: none;
+    padding: 0;
+  }
+  .timeline-item ul li {
+    font-size: .87rem;
+    color: var(--warm-mid);
+    line-height: 1.65;
+    padding: .3rem 0 .3rem 1.2rem;
+    position: relative;
+  }
+  .timeline-item ul li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--rose);
+    font-size: .8rem;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--cream); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.8rem;
+  }
+
+  .project-card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(44,40,37,.06);
+    transition: transform .3s, box-shadow .3s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 16px 44px rgba(44,40,37,.12); }
+
+  .project-header {
+    padding: 1.8rem 1.8rem 1rem;
+    background: linear-gradient(135deg, var(--blush) 0%, white 100%);
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+
+  .project-emoji { font-size: 2.2rem; }
+
+  .project-type {
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--rose);
+    background: rgba(201,137,122,.12);
+    padding: .3rem .7rem;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .project-body { padding: 1rem 1.8rem 1.8rem; flex: 1; display: flex; flex-direction: column; }
+
+  .project-body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: .6rem;
+  }
+
+  .project-body p {
+    font-size: .84rem;
+    color: var(--warm-mid);
+    line-height: 1.65;
+    margin-bottom: 1.2rem;
+    flex: 1;
+  }
+
+  .project-impact {
+    display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1rem;
+  }
+  .impact-badge {
+    font-size: .7rem;
+    padding: .25rem .7rem;
+    border-radius: 20px;
+    background: var(--sage-light);
+    color: #5a7a5c;
+    font-weight: 500;
+  }
+
+  .project-tech { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tech-tag {
+    font-size: .68rem;
+    padding: .2rem .6rem;
+    border-radius: 8px;
+    background: var(--cream);
+    color: var(--warm-mid);
+    border: 1px solid var(--blush);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--charcoal);
+    color: white;
+    text-align: center;
+  }
+  #contact .section-label { color: var(--rose); }
+  #contact .section-title { color: white; }
+  #contact .section-title em { color: var(--rose); }
+  #contact .section-subtitle { color: rgba(255,255,255,0.55); margin: 0 auto 3rem; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    text-align: left;
+  }
+
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    margin-bottom: 1.4rem;
+    color: white;
+    font-weight: 400;
+  }
+
+  .contact-item {
+    display: flex; align-items: center; gap: .9rem;
+    margin-bottom: 1rem;
+    color: rgba(255,255,255,.65);
+    font-size: .88rem;
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .contact-item:hover { color: var(--rose); }
+  .contact-item-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.07);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .9rem;
+    flex-shrink: 0;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-form input,
+  .contact-form textarea {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    padding: .9rem 1.1rem;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .88rem;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: rgba(255,255,255,.3); }
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--rose); }
+  .contact-form textarea { resize: vertical; min-height: 110px; }
+
+  .contact-form button {
+    background: var(--rose);
+    color: white;
+    border: none;
+    padding: .9rem 2rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .85rem;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: .06em;
+    transition: background .25s, transform .2s;
+    box-shadow: 0 4px 20px rgba(201,137,122,.4);
+  }
+  .contact-form button:hover { background: var(--rose-deep); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1e1b18;
+    color: rgba(255,255,255,.35);
+    text-align: center;
+    padding: 1.8rem;
+    font-size: .78rem;
+    letter-spacing: .06em;
+  }
+  footer span { color: var(--rose); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    #hero { grid-template-columns: 1fr; padding-top: 6rem; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    nav { padding: 1rem 5%; }
+    .nav-links { gap: 1.2rem; }
+    .nav-links a { font-size: .72rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Priyanka <span>Siveram</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-blob blob-1"></div>
+  <div class="hero-bg-blob blob-2"></div>
+
+  <div class="hero-text">
+    <span class="hero-tag">📍 Pietermaritzburg, KZN · Open to opportunities</span>
+    <h1 class="hero-name">Business <em>Analyst</em><br>&amp; Power Platform<br>Developer</h1>
+    <p class="hero-title">Priyanka Siveram · BCom + PGDip Data Analytics</p>
+    <p class="hero-desc">I turn complex business processes into elegant, automated solutions — bridging finance, IT, and data to help organisations make smarter decisions.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-avatar">PS</div>
+      <h3>Priyanka Siveram</h3>
+      <p>Junior Business Analyst · Power Platform Developer</p>
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat-num">2+</span>
+          <span class="stat-label">Years Exp.</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">8+</span>
+          <span class="stat-label">Projects</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">87%</span>
+          <span class="stat-label">Best Acc.</span>
+        </div>
+      </div>
+      <div class="hero-pills">
+        <span class="pill rose">Power BI</span>
+        <span class="pill rose">Power Automate</span>
+        <span class="pill">Python</span>
+        <span class="pill">Sage API</span>
+        <span class="pill">Excel</span>
+        <span class="pill">SQL</span>
+        <span class="pill">CFI BIDA ✦</span>
+        <span class="pill">MS Fabric DP-600 ✦</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <span class="section-label">Who I Am</span>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <h2 class="section-title">Analyst. Educator.<br><em>Problem Solver.</em></h2>
+      <p>I'm a BCom graduate with a Postgraduate Diploma in Data Analytics, currently working as a Junior Data Analyst & IT/Finance Support at Colenbrander Technology. I also tutor programming for data science at Varsity College.</p>
+      <p>My work spans the intersection of business analysis, process automation, and data-driven reporting — turning scattered workflows into streamlined, automated systems that give teams back their time.</p>
+      <p>Whether I'm connecting a Sage API to a live Excel dashboard, building a Power BI KPI report, or training a machine learning model, I bring curiosity and care to every problem.</p>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <h4>Process Automation</h4>
+          <p>Power Automate, SharePoint, workflow design</p>
+        </div>
+        <div class="highlight-item">
+          <h4>Data Integration</h4>
+          <p>Sage API, Power Query, live dashboards</p>
+        </div>
+        <div class="highlight-item">
+          <h4>Teaching & Mentoring</h4>
+          <p>Postgrad tutor, Python & ML instruction</p>
+        </div>
+        <div class="highlight-item">
+          <h4>Cross-functional</h4>
+          <p>Finance, IT & Operations collaboration</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-credentials reveal">
+      <div class="credential">
+        <div class="cred-icon">🎓</div>
+        <div class="cred-info">
+          <span>Education</span>
+          <h4>PGDip in Data Analytics (NQF 8)</h4>
+          <p>Varsity College, Pietermaritzburg · 2022–2024</p>
+        </div>
+      </div>
+      <div class="credential">
+        <div class="cred-icon">🏛️</div>
+        <div class="cred-info">
+          <span>Education</span>
+          <h4>BCom — Finance & Information Systems (NQF 7)</h4>
+          <p>University of KwaZulu-Natal · 2017–2021</p>
+        </div>
+      </div>
+      <div class="credential">
+        <div class="cred-icon">🏢</div>
+        <div class="cred-info">
+          <span>Current Role</span>
+          <h4>Junior Data Analyst / IT & Finance Support</h4>
+          <p>Colenbrander Technology · 2024–Present</p>
+        </div>
+      </div>
+      <div class="credential">
+        <div class="cred-icon">📚</div>
+        <div class="cred-info">
+          <span>Teaching</span>
+          <h4>Postgraduate Tutor — Programming for Data Science</h4>
+          <p>Varsity College · 2024–Present</p>
+        </div>
+      </div>
+      <div class="credential">
+        <div class="cred-icon">🏅</div>
+        <div class="cred-info">
+          <span>Certifications</span>
+          <h4>ML & Data Science Bootcamp · Data Science Hands-On · Excel for Marketers</h4>
+          <p>Udemy · HubSpot Academy</p>
+        </div>
+      </div>
+      <div class="credential">
+        <div class="cred-icon">📖</div>
+        <div class="cred-info">
+          <span>In Progress</span>
+          <h4>CFI BIDA (Business Intelligence & Data Analyst) Certification</h4>
+          <p>Corporate Finance Institute · Currently completing</p>
+        </div>
+      </div>
+      <div class="credential">
+        <div class="cred-icon">🔷</div>
+        <div class="cred-info">
+          <span>In Progress</span>
+          <h4>Microsoft Fabric DP-600 — Fabric Analytics Engineer</h4>
+          <p>Microsoft · Currently completing</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <span class="section-label">What I Work With</span>
+  <h2 class="section-title">Skills &amp; <em>Tools</em></h2>
+  <p class="section-subtitle">A blend of analytical, technical, and communication skills built through real-world projects and continuous learning.</p>
+
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <span class="skill-card-icon">📊</span>
+      <h3>Power Platform</h3>
+      <div class="skill-tags">
+        <span class="skill-tag accent">Power BI</span>
+        <span class="skill-tag accent">Power Automate</span>
+        <span class="skill-tag accent">Power Query</span>
+        <span class="skill-tag accent">DAX</span>
+        <span class="skill-tag">SharePoint</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-card-icon">🐍</span>
+      <h3>Python & Data Science</h3>
+      <div class="skill-tags">
+        <span class="skill-tag accent">pandas</span>
+        <span class="skill-tag accent">scikit-learn</span>
+        <span class="skill-tag">matplotlib</span>
+        <span class="skill-tag">seaborn</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">TensorFlow</span>
+        <span class="skill-tag">OpenCV</span>
+        <span class="skill-tag">Keras</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-card-icon">📋</span>
+      <h3>Advanced Excel</h3>
+      <div class="skill-tags">
+        <span class="skill-tag accent">Pivot Tables</span>
+        <span class="skill-tag accent">Power Query</span>
+        <span class="skill-tag">VLOOKUP / XLOOKUP</span>
+        <span class="skill-tag">Conditional Formatting</span>
+        <span class="skill-tag">Dashboard Design</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-card-icon">🗄️</span>
+      <h3>Data & Systems</h3>
+      <div class="skill-tags">
+        <span class="skill-tag sage">SQL</span>
+        <span class="skill-tag sage">Sage API</span>
+        <span class="skill-tag sage">Microsoft 365</span>
+        <span class="skill-tag sage">SharePoint</span>
+        <span class="skill-tag sage">Exchange / Entra</span>
+        <span class="skill-tag sage">3CX</span>
+        <span class="skill-tag sage">Sophos Firewall</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-card-icon">🔄</span>
+      <h3>Business Analysis</h3>
+      <div class="skill-tags">
+        <span class="skill-tag accent">Process Mapping</span>
+        <span class="skill-tag accent">Requirements Gathering</span>
+        <span class="skill-tag">Workflow Automation</span>
+        <span class="skill-tag">SLA Reporting</span>
+        <span class="skill-tag">KPI Design</span>
+        <span class="skill-tag">Stakeholder Liaison</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-card-icon">🤝</span>
+      <h3>Soft Skills</h3>
+      <div class="skill-tags">
+        <span class="skill-tag sage">Communication</span>
+        <span class="skill-tag sage">Adaptability</span>
+        <span class="skill-tag sage">Team Collaboration</span>
+        <span class="skill-tag sage">Teaching & Mentoring</span>
+        <span class="skill-tag sage">Analytical Thinking</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <span class="section-label">Career Journey</span>
+  <h2 class="section-title">Work <em>Experience</em></h2>
+  <p class="section-subtitle">Progressive cross-functional experience spanning IT support, business analysis, data analytics, and finance operations.</p>
+
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-date">2025 – Present</span>
+        <span class="timeline-company">Colenbrander Technology</span>
+      </div>
+      <div class="timeline-role">Junior Data Analyst / IT & Finance Support</div>
+      <ul>
+        <li>Automated finance and technician workflows using Power Automate, SharePoint, and Power BI</li>
+        <li>Connected Sage API to Excel via Power Query — enabling live financial dashboards for non-technical staff</li>
+        <li>Consolidated monthly SLA reports into yearly automated KPI dashboards for management</li>
+        <li>Coordinated cross-departmental requirements gathering; translated business needs into structured reports</li>
+        <li>Supported governance, audit documentation, and data integrity validation across reporting systems</li>
+        <li>Documented all accounts processes — produced As-Is process documentation and BPMN diagrams; updated To-Be documents and diagrams as process changes were implemented</li>
+        <li>Automated accounts processes in Power Automate: saving Outlook attachments to SharePoint with metadata flows, generating and saving call reports — reducing manual effort and accelerating cash inflow</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot sage-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-date">2024 – 2025</span>
+        <span class="timeline-company">Colenbrander Technology</span>
+      </div>
+      <div class="timeline-role">Intern — Level 1 Technician</div>
+      <ul>
+        <li>Led SLA Reporting Automation: combined monthly reports into consolidated yearly summaries in Excel</li>
+        <li>Implemented Sage API integration with Excel via Power Query, improving data access and decision-making</li>
+        <li>Collected technician dashboard feedback and reported findings to senior analyst for UX improvements</li>
+        <li>Managed client infrastructure projects: firewall upgrades, routers, VPNs, antivirus, and Microsoft 365 admin</li>
+        <li>Acted as Sophos Firewall Engineer and 3CX Administrator for client environments</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-date">2024 – Present</span>
+        <span class="timeline-company">Varsity College</span>
+      </div>
+      <div class="timeline-role">Postgraduate Tutor — Programming for Data Science</div>
+      <ul>
+        <li>Delivered lectures and one-on-one sessions in Python, data visualisation, and machine learning</li>
+        <li>Collaborated with a remote marking team to assess and grade student assignments and projects</li>
+        <li>Taught using Jupyter Notebook, VS Code, and Google Colab with SSO environments</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot sage-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-date">2018 – 2023</span>
+        <span class="timeline-company">Protec Pietermaritzburg Academy</span>
+      </div>
+      <div class="timeline-role">Substitute Mathematics Tutor</div>
+      <ul>
+        <li>Taught underprivileged students, tailoring lesson plans to individual learning styles</li>
+        <li>Consistently improved student comprehension and academic outcomes across four years</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <span class="section-label">Selected Work</span>
+  <h2 class="section-title">Projects &amp; <em>Case Studies</em></h2>
+  <p class="section-subtitle">Real-world work spanning automation, data integration, predictive modelling, and dashboard development.</p>
+
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-emoji">⚡</span>
+        <span class="project-type">Automation</span>
+      </div>
+      <div class="project-body">
+        <h3>SLA Email Automation</h3>
+        <p>Developed Power Automate workflows to send SLA-based communications to clients based on contract types and support tiers, reducing manual follow-ups and improving compliance visibility.</p>
+        <div class="project-impact">
+          <span class="impact-badge">↓ 40% manual follow-ups</span>
+          <span class="impact-badge">Improved SLA compliance</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Power Automate</span>
+          <span class="tech-tag">Excel</span>
+          <span class="tech-tag">SharePoint</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-emoji">🔗</span>
+        <span class="project-type">Data Integration</span>
+      </div>
+      <div class="project-body">
+        <h3>Sage API Data Integration</h3>
+        <p>Integrated Sage financial data with Excel reports using Power Query and custom connectors, enabling on-demand real-time financial reporting for non-technical staff without manual extraction.</p>
+        <div class="project-impact">
+          <span class="impact-badge">Hours saved weekly</span>
+          <span class="impact-badge">Real-time data access</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Sage API</span>
+          <span class="tech-tag">Power Query</span>
+          <span class="tech-tag">Excel</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-emoji">📈</span>
+        <span class="project-type">Dashboard</span>
+      </div>
+      <div class="project-body">
+        <h3>SLA & KPI Reporting Dashboards</h3>
+        <p>Consolidated monthly SLA data into automated yearly Power BI and Excel dashboards, dramatically improving management reporting accuracy and insight delivery across operations.</p>
+        <div class="project-impact">
+          <span class="impact-badge">Automated reporting</span>
+          <span class="impact-badge">Management insights</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Power BI</span>
+          <span class="tech-tag">DAX</span>
+          <span class="tech-tag">Power Query</span>
+          <span class="tech-tag">Excel</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-emoji">🧠</span>
+        <span class="project-type">Machine Learning</span>
+      </div>
+      <div class="project-body">
+        <h3>Multiple Sclerosis Prediction Model</h3>
+        <p>Trained logistic regression, naïve Bayes, and KNN classifiers on a 273-entry medical dataset to predict MS diagnoses. Used pandas, matplotlib, and seaborn for EDA and visualisation.</p>
+        <div class="project-impact">
+          <span class="impact-badge">82% accuracy</span>
+          <span class="impact-badge">3 algorithms compared</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">scikit-learn</span>
+          <span class="tech-tag">pandas</span>
+          <span class="tech-tag">seaborn</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-emoji">💬</span>
+        <span class="project-type">NLP</span>
+      </div>
+      <div class="project-body">
+        <h3>Sentiment Analysis — Amazon Reviews</h3>
+        <p>Processed and analysed 3,000 Amazon customer reviews using NLP techniques including text cleaning, tokenisation, and topic modelling to extract actionable customer feedback themes.</p>
+        <div class="project-impact">
+          <span class="impact-badge">94% accuracy</span>
+          <span class="impact-badge">3,000 reviews processed</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">NLP</span>
+          <span class="tech-tag">pandas</span>
+          <span class="tech-tag">NLTK</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-emoji">🗂️</span>
+        <span class="project-type">Process Design</span>
+      </div>
+      <div class="project-body">
+        <h3>Accounts Process Documentation & Automation</h3>
+        <p>Documented all accounts workflows as As-Is BPMN diagrams, then updated To-Be documentation as changes were implemented. Automated key accounts processes in Power Automate — including saving Outlook attachments to SharePoint with metadata tagging, and generating and filing call reports — reducing manual effort and speeding up cash inflow.</p>
+        <div class="project-impact">
+          <span class="impact-badge">Faster cash inflow</span>
+          <span class="impact-badge">Manual effort reduced</span>
+          <span class="impact-badge">End-to-end documented</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Power Automate</span>
+          <span class="tech-tag">SharePoint</span>
+          <span class="tech-tag">BPMN</span>
+          <span class="tech-tag">Outlook</span>
+          <span class="tech-tag">Process Mapping</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-emoji">🔁</span>
+        <span class="project-type">DevOps / Governance</span>
+      </div>
+      <div class="project-body">
+        <h3>Power Platform ALM Environment Setup</h3>
+        <p>Researched, documented, and implemented an Application Lifecycle Management (ALM) environment for Power Platform, enabling structured deployment of flows and apps across environments. Worked with managed and unmanaged solutions and Power Platform pipelines to establish a repeatable, governed promotion process from development through to production.</p>
+        <div class="project-impact">
+          <span class="impact-badge">Structured deployments</span>
+          <span class="impact-badge">Governance established</span>
+          <span class="impact-badge">End-to-end documented</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Power Platform Pipelines</span>
+          <span class="tech-tag">Managed Solutions</span>
+          <span class="tech-tag">Unmanaged Solutions</span>
+          <span class="tech-tag">Power Automate</span>
+          <span class="tech-tag">Power Apps</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-emoji">🧩</span>
+        <span class="project-type">AI / NLP Research</span>
+      </div>
+      <div class="project-body">
+        <h3>NLP Agent Development — Microsoft Copilot Studio</h3>
+        <p>Currently researching and prototyping conversational NLP agents using Microsoft Copilot Studio. Exploring agent design patterns, topic authoring, entity extraction, and integration with Power Platform to build intelligent, context-aware assistants for internal business use cases.</p>
+        <div class="project-impact">
+          <span class="impact-badge">Active research</span>
+          <span class="impact-badge">Proof of concept</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Copilot Studio</span>
+          <span class="tech-tag">NLP</span>
+          <span class="tech-tag">Power Platform</span>
+          <span class="tech-tag">Microsoft 365</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-emoji">🤖</span>
+        <span class="project-type">AI Agent</span>
+      </div>
+      <div class="project-body">
+        <h3>Automated Daily Tech News Agent — Teams Integration</h3>
+        <p>Designed and deployed an AI-powered news aggregation agent that delivers a curated daily technology digest to a Microsoft Teams channel. The agent fetches, filters, and summarises the latest news across AI/ML, Cybersecurity, and key vendor updates using an LLM layer for relevance ranking — running serverlessly via GitHub Actions at 9:00 AM SAST on weekdays.</p>
+        <div class="project-impact">
+          <span class="impact-badge">Fully automated</span>
+          <span class="impact-badge">Zero infrastructure cost</span>
+          <span class="impact-badge">Daily delivery</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">Groq API (LLaMA 3.3-70b)</span>
+          <span class="tech-tag">RSS Parsing</span>
+          <span class="tech-tag">Teams Webhook</span>
+          <span class="tech-tag">GitHub Actions</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-emoji">🚢</span>
+        <span class="project-type">Computer Vision</span>
+      </div>
+      <div class="project-body">
+        <h3>OCR for Container Codes — Port of Durban</h3>
+        <p>Research project building an Optical Character Recognition model using OpenCV for text detection and pytesseract for image-to-text conversion to identify shipping container codes.</p>
+        <div class="project-impact">
+          <span class="impact-badge">Research project</span>
+          <span class="impact-badge">Real-world application</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">OpenCV</span>
+          <span class="tech-tag">pytesseract</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:2.5rem;">
+    <a href="https://www.kaggle.com/priyankasiveram/code" target="_blank" class="btn-outline">View All Projects on Kaggle →</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="section-label">Let's Connect</span>
+  <h2 class="section-title">Get In <em>Touch</em></h2>
+  <p class="section-subtitle">Open to junior business analyst, Power Platform developer, and data analyst opportunities. Let's talk about how I can add value to your team.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>I'd love to hear from you</h3>
+      <a href="/cdn-cgi/l/email-protection#a4d4d7cdd2c1d6c5c9e4c3c9c5cdc88ac7cbc9" class="contact-item">
+        <div class="contact-item-icon">✉️</div>
+        <span class="__cf_email__" data-cfemail="2b5b58425d4e594a466b4c464a424705484446">[email&#160;protected]</span>
+      </a>
+      <a href="tel:+27795137830" class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        +27 79 513 7830
+      </a>
+      <a href="https://www.linkedin.com/in/priyanka-siveram" target="_blank" class="contact-item">
+        <div class="contact-item-icon">💼</div>
+        linkedin.com/in/priyanka-siveram
+      </a>
+      <a href="https://www.kaggle.com/priyankasiveram/code" target="_blank" class="contact-item">
+        <div class="contact-item-icon">📊</div>
+        kaggle.com/priyankasiveram
+      </a>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        Pietermaritzburg, KZN, South Africa
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <input type="text" placeholder="Subject">
+      <textarea placeholder="Tell me about your project or opportunity..."></textarea>
+      <button type="submit">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <span>Priyanka Siveram</span> · Business Analyst & Power Platform Developer · Pietermaritzburg, KZN</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+  // Also immediately reveal anything already in viewport on load
+  reveals.forEach(el => observer.observe(el));
+  window.addEventListener('load', () => {
+    reveals.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) el.classList.add('visible');
+    });
+  });
+
+  // Contact form
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = '#8a9e8c';
+    setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; e.target.reset(); }, 3000);
+  }
+</script>
+</body>
+</html>
